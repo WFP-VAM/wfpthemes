@@ -55,14 +55,14 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of legend formatting
   if (!legend) {
-    ret <- ret + theme(legend.position = "none")
+    ret <- ret + ggplot2::theme(legend.position = "none")
   } else {
     ret <- ret + ggplot2::theme(legend.background = ggplot2::element_blank())
     ret <- ret + ggplot2::theme(legend.spacing = grid::unit(font_size, "pt"))
     ret <- ret + ggplot2::theme(legend.margin = ggplot2::margin(0, 0, 0, 0))
     ret <- ret + ggplot2::theme(legend.key = ggplot2::element_blank())
     ret <- ret + ggplot2::theme(legend.key.size = grid::unit(1.2 * font_size, "pt"))
-    ret <- ret + ggplot2::theme(legend.text = ggplot2::element_text(color = dark_grey, size = rel(rel_small)))
+    ret <- ret + ggplot2::theme(legend.text = ggplot2::element_text(color = dark_grey, size = ggplot2::rel(rel_small)))
     ret <- ret + ggplot2::theme(legend.position = "top")
     ret <- ret + ggplot2::theme(legend.direction = "horizontal")
     ret <- ret + ggplot2::theme(legend.justification = 0)
@@ -70,9 +70,9 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
     ret <- ret + ggplot2::theme(legend.box.background = ggplot2::element_blank())
     ret <- ret + ggplot2::theme(legend.box.spacing = grid::unit(font_size, "pt"))
     if (!legend_title) {
-      ret <- ret + theme(legend.title = element_blank())
+      ret <- ret + ggplot2::theme(legend.title = ggplot2::element_blank())
     } else {
-      ret <- ret + ggplot2::theme(legend.title = ggplot2::element_text(size = rel(rel_small),
+      ret <- ret + ggplot2::theme(legend.title = ggplot2::element_text(size = ggplot2::rel(rel_small),
                                                                        color = dark_grey,
                                                                        hjust = 0))
     }
@@ -140,7 +140,7 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of formatting for axis text
   if (inherits(axis_text, "character") | axis_text == TRUE) {
-    ret <- ret + ggplot2::theme(axis.text = ggplot2::element_text(size = rel(rel_small), color = dark_grey))
+    ret <- ret + ggplot2::theme(axis.text = ggplot2::element_text(size = ggplot2::rel(rel_small), color = dark_grey))
     if (inherits(axis_text, "character")) {
       axis_text <- tolower(axis_text)
       if (regexpr("x", axis_text)[1] < 0) {
@@ -183,7 +183,7 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of formatting for axis title
   if (inherits(axis_title, "character") | axis_title == TRUE) {
-    ret <- ret + ggplot2::theme(axis.title = ggplot2::element_text(size = rel(rel_small), color = medium_grey))
+    ret <- ret + ggplot2::theme(axis.title = ggplot2::element_text(size = ggplot2::rel(rel_small), color = medium_grey))
     if (inherits(axis_title, "character")) {
       axis_title <- tolower(axis_title)
       if (regexpr("x", axis_title)[1] < 0) {
@@ -245,7 +245,7 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
       ret <- ret + ggplot2::theme(axis.ticks.y = ggplot2::element_line(color = dark_grey, size = line_size / 2))
     }
   } else {
-    ret <- ret + ggplot2::theme(axis.ticks = element_blank())
+    ret <- ret + ggplot2::theme(axis.ticks = ggplot2::element_blank())
   }
 
   ## establishment of formatting for strip text(i.e. heading above faceted plots)
@@ -256,14 +256,14 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of formatting for title
   ret <- ret + ggplot2::theme(plot.title = ggplot2::element_text(
-    size = rel(rel_xlarge), color = "black", face = "bold",
+    size = ggplot2::rel(rel_xlarge), color = "black", face = "bold",
     hjust = 0, vjust = -1,
     margin = ggplot2::margin(b = font_size),
   ))
 
   ## establishment of formatting for subtitle
   ret <- ret + ggplot2::theme(plot.subtitle = ggplot2::element_text(
-    size = rel(rel_large), color = dark_grey, face = "plain",
+    size = ggplot2::rel(rel_large), color = dark_grey, face = "plain",
     hjust = 0, vjust = -1,
     margin = ggplot2::margin(t = -half_line, b = font_size * rel_large)
   ))
@@ -271,7 +271,7 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of formatting for caption (i.e. footnote or source text)
   ret <- ret + ggplot2::theme(plot.caption = ggplot2::element_text(
-    size = rel(rel_small), color = medium_grey,
+    size = ggplot2::rel(rel_small), color = medium_grey,
     hjust = 0, vjust = 0,
     margin = ggplot2::margin(t = half_line)
   ))
@@ -279,7 +279,7 @@ theme_wfp <- function(font_size = 10, font_family = "Open Sans", line_size = .5,
 
   ## establishment of formatting for tags (i.e. figure label)
   ret <- ret + ggplot2::theme(plot.tag = ggplot2::element_text(
-    size = rel(rel_large), color = "black",
+    size = ggplot2::rel(rel_large), color = "black",
     hjust = 0, vjust = 0,
     margin = ggplot2::margin(t = half_line)
   ))

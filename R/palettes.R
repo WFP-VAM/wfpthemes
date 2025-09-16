@@ -329,9 +329,9 @@ scale_colour_wfp_a <- function(..., type = "sequential",
                        palette = palette,
                        direction = direction)(256)
   
-  continuous_scale("colour",
+  ggplot2::continuous_scale("colour",
                    "wfp_continuous",
-                   gradient_n_pal(pal),
+                   scales::gradient_n_pal(pal),
                    na.value = na.value,
                    guide = guide,
                    ...)
@@ -365,7 +365,7 @@ scale_colour_wfp_b <- function(..., type = "qualitative",
                        order = order,
                        direction = direction)
   
-  discrete_scale("colour",
+  ggplot2::discrete_scale("colour",
                  "wfp_discrete",
                  pal,
                  na.value = na.value,
@@ -401,9 +401,9 @@ scale_fill_wfp_a <- function(..., type = "sequential",
                        palette = palette,
                        direction = direction)(256)
   
-  continuous_scale("fill",
+  ggplot2::continuous_scale("fill",
                    "wfp_continuous",
-                   gradient_n_pal(pal),
+                   scales::gradient_n_pal(pal),
                    na.value = na.value,
                    guide = guide,
                    ...)
@@ -437,7 +437,7 @@ scale_fill_wfp_b <- function(..., type = "qualitative",
                        order = order,
                        direction = direction)
   
-  discrete_scale("fill",
+  ggplot2::discrete_scale("fill",
                  "wfp_discrete",
                  pal,
                  na.value = na.value,
@@ -590,6 +590,8 @@ wfp_pal <- function(n = NULL, name, ...){
 #' display_wfp_all
 #'
 #' Displays all WFP color palettes.
+#'
+#' @importFrom graphics par plot rect text
 #'
 #' @param n Numeric. Number of colors to display for each palette. Default is NULL.
 #' @param type Character. Type of palettes to display ("all", "qualitative", "sequential", "diverging"). Default is "all".

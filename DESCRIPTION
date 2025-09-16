@@ -21,4 +21,7 @@ RoxygenNote: 7.3.2
 Imports: 
     ggplot2,
     scales,
-    graphics
+    graphics,
+    colorspace,
+    grid,
+    grDevices
